@@ -109,8 +109,9 @@ export default function App() {
   }, []);
 
   const ensureAudioReady = useCallback(() => {
-    if (soundEngine.isEnabled() !== soundEnabled) {
-      setSoundEnabled(soundEngine.isEnabled());
+    const active = soundEngine.autoEnableIfFirstInteraction();
+    if (active !== soundEnabled) {
+      setSoundEnabled(active);
     }
   }, [soundEnabled]);
 
@@ -126,8 +127,9 @@ export default function App() {
     setVolume(nextVol);
     soundEngine.setVolume(nextVol);
     if (!soundEnabled && nextVol > 0) {
-      const enabled = soundEngine.toggle();
+      const enabled = soundEngine.forceEnable();
       setSoundEnabled(enabled);
+      soundEngine.playPop();
     }
   };
 
@@ -271,6 +273,7 @@ export default function App() {
     frameStyle: CustomFrameStyle;
     monochromeMode: boolean;
   }) => {
+    ensureAudioReady();
     soundEngine.playCoin();
     if (replacingCat) {
       setCats((prev) =>
@@ -330,6 +333,7 @@ export default function App() {
 
   const handleAdoptSurpriseCat = () => {
     if (!fallingSurpriseCat) return;
+    ensureAudioReady();
     soundEngine.playCoin();
     setCats((prev) => [...prev, fallingSurpriseCat]);
     showTempBanner(`收留成功！「${fallingSurpriseCat.name}」跳上了圣诞树！`);
@@ -338,12 +342,21 @@ export default function App() {
   };
 
   const handleUpdateCat = (id: string, patch: Partial<CatNode>) => {
+    ensureAudioReady();
+    if (
+      patch.expression !== undefined ||
+      patch.furTheme !== undefined ||
+      patch.hasSantaHatOverlay !== undefined
+    ) {
+      soundEngine.playPop();
+    }
     setCats((prev) => prev.map((c) => (c.id === id ? { ...c, ...patch } : c)));
   };
 
   const handleMoveCatOrder = (index: number, direction: -1 | 1) => {
     const target = index + direction;
     if (target < 0 || target >= cats.length) return;
+    ensureAudioReady();
     soundEngine.playPop();
     setCats((prev) => {
       const next = [...prev];
@@ -356,6 +369,7 @@ export default function App() {
 
   const handleDeleteCat = (id: string) => {
     if (cats.length <= 1) return;
+    ensureAudioReady();
     soundEngine.playPop();
     setCats((prev) => prev.filter((c) => c.id !== id));
     setSelectedCatId(null);
@@ -364,6 +378,7 @@ export default function App() {
 
   const handleExportPng = async () => {
     if (!treeExportRef.current || isExporting) return;
+    ensureAudioReady();
     setSelectedCatId(null);
     setIsExporting(true);
 
