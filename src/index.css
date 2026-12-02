@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --page-white: #FFFFFF;
+    --casing-light: #F4F4F1;
+    --casing-mid: #E2E2DD;
+    --casing-dark: #AEAEA6;
+    --crt-navy: #1B3042;
+    --crt-cream: #FFF8E8;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #141414;
+    font-family: 'Silkscreen', 'DotGothic16', 'PingFang SC', 'Microsoft YaHei', monospace;
+    overflow-x: hidden;
+  }
+}
+
+.font-pixel-display {
+  font-family: 'Press Start 2P', 'DotGothic16', 'PingFang SC', 'Microsoft YaHei', monospace;
+}
+
+.font-pixel-body {
+  font-family: 'Silkscreen', 'DotGothic16', 'PingFang SC', 'Microsoft YaHei', monospace;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Monochrome retro desktop computer chassis on crisp white background */
+.retro-chassis {
+  background: linear-gradient(180deg, #F7F7F5 0%, #EAEAE6 100%);
+  border: 2px solid #C2C2BC;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -3px 0 rgba(145, 145, 140, 0.35),
+    0 14px 32px rgba(20, 20, 20, 0.08);
+}
+
+.retro-bezel-recess {
+  background: #D4D4CE;
+  border: 2px solid #B0B0A8;
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Vibrant Colorful Electronic CRT Screen */
+.retro-crt-screen {
+  background: radial-gradient(circle at 50% 35%, #233E54 0%, #162837 100%);
+  box-shadow:
+    inset 0 4px 16px rgba(10, 20, 30, 0.65),
+    0 0 0 2px #29455C;
+}
+
+/* Monochrome Keyboard Well & Tactile B&W Mechanical Keycaps */
+.retro-keyboard-well {
+  background: #C4C4BE;
+  border: 2px solid #9E9E98;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.16);
+}
+
+.retro-keycap {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0F0EC 100%);
+  color: #141414;
+  border: 1.5px solid #9C9C96;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 0 #9C9C96,
+    0 5px 4px rgba(0, 0, 0, 0.14);
+  transition: transform 60ms ease, box-shadow 60ms ease, background 120ms ease;
+}
+
+.retro-keycap:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F7F4 100%);
+}
+
+.retro-keycap:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 1px 0 #9C9C96;
+}
+
+/* Solid Black Primary Keycap */
+.retro-keycap-black {
+  background: linear-gradient(180deg, #282828 0%, #111111 100%);
+  color: #FFFFFF;
+  border: 1.5px solid #000000;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 0 #000000,
+    0 5px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 60ms ease, box-shadow 60ms ease, background 120ms ease;
+}
+
+.retro-keycap-black:hover:not(:disabled) {
+  background: linear-gradient(180deg, #363636 0%, #1C1C1C 100%);
+}
+
+.retro-keycap-black:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 0 #000000;
+}
+
+.retro-keycap-active {
+  background: linear-gradient(180deg, #D9D9D4 0%, #C8C8C2 100%);
+  color: #141414;
+  border: 1.5px solid #787872;
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.14),
+    0 2px 0 #8A8A84;
+}
+
+.pixel-box {
+  box-shadow:
+    0 -3px 0 0 #0F1D29,
+    0 3px 0 0 #0F1D29,
+    -3px 0 0 0 #0F1D29,
+    3px 0 0 0 #0F1D29;
+}
+
+.pixel-btn {
+  position: relative;
+  transition: transform 70ms steps(2), background-color 100ms ease, color 100ms ease;
+  box-shadow:
+    inset -3px -3px 0 0 rgba(15, 29, 41, 0.35),
+    inset 2px 2px 0 0 rgba(255, 255, 255, 0.25),
+    0 3px 0 0 #0F1D29;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 0 rgba(15, 29, 41, 0.35),
+    0 1px 0 0 #0F1D29;
+}
+
+.crt-scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(10, 20, 30, 0.14) 50%,
+    rgba(10, 20, 30, 0.14)
+  );
+  background-size: 100% 4px;
+}
+
+@keyframes pixel-blink {
+  0%, 49% { opacity: 1; transform: scale(1); }
+  50%, 100% { opacity: 0.72; transform: scale(0.95); }
+}
+
+@keyframes tree-shake {
+  0% { transform: translateX(0) rotate(0deg); }
+  15% { transform: translateX(-8px) rotate(-1.5deg); }
+  30% { transform: translateX(8px) rotate(1.5deg); }
+  45% { transform: translateX(-6px) rotate(-1deg); }
+  60% { transform: translateX(6px) rotate(1deg); }
+  75% { transform: translateX(-3px) rotate(-0.5deg); }
+  90% { transform: translateX(3px) rotate(0.5deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+@keyframes cat-jump {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-14px) scale(1.06); }
+  55% { transform: translateY(0) scale(0.96); }
+  75% { transform: translateY(-6px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes cat-spawn {
+  0% { opacity: 0; transform: translateY(-10px) scale(0.6); }
+  60% { opacity: 1; transform: translateY(2px) scale(1.06); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes parachute-drop {
+  0% { transform: translateY(-120px) translateX(-10px) rotate(-4deg); opacity: 0; }
+  15% { opacity: 1; }
+  40% { transform: translateY(80px) translateX(14px) rotate(4deg); }
+  70% { transform: translateY(220px) translateX(-10px) rotate(-3deg); }
+  100% { transform: translateY(360px) translateX(6px) rotate(0deg); opacity: 1; }
+}
+
+.animate-pixel-blink {
+  animation: pixel-blink 1.3s steps(2) infinite;
+}
+
+.animate-tree-shake {
+  animation: tree-shake 0.55s steps(8);
+}
+
+.animate-cat-jump {
+  animation: cat-jump 0.45s steps(6);
+}
+
+.animate-cat-spawn {
+  animation: cat-spawn 0.28s steps(4) forwards;
+}
+
+.animate-parachute {
+  animation: parachute-drop 3.6s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pixel-blink,
+  .animate-tree-shake,
+  .animate-cat-jump,
+  .animate-cat-spawn,
+  .animate-parachute {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "CATMAS.exe — 复古黑白像素猫咪圣诞树",
+  "description": "一款复古黑白像素风 8-bit 圣诞猫咪互动小游戏：上传你家猫咪照片转换为像素精灵，亲手装点专属像素圣诞树。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
